@@ -136,47 +136,6 @@ h2 {
     color: #e0e0e0;
 }
 
-/* 게임 링크 복사 — 시작 화면 안내 문구 아래 작은 버튼 (외부 라이브러리 없음) */
-.share-row {
-    display: flex;
-    justify-content: center;
-    margin: -18px 0 28px;
-    padding: 0 8px;
-}
-.copy-link-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    max-width: 100%;
-    padding: 8px 16px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 215, 0, 0.45);
-    background: rgba(255, 215, 0, 0.08);
-    color: #ffd700;
-    font-family: inherit;
-    font-size: 0.9em;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background 0.18s, border-color 0.18s, color 0.18s, transform 0.12s;
-}
-.copy-link-btn:hover {
-    background: rgba(255, 215, 0, 0.16);
-    border-color: rgba(255, 215, 0, 0.8);
-}
-.copy-link-btn:active {
-    transform: scale(0.98);
-}
-.copy-link-btn.done {
-    background: rgba(60, 200, 120, 0.18);
-    border-color: rgba(90, 230, 150, 0.85);
-    color: #8ef0b4;
-}
-.copy-link-btn .cl-ico {
-    font-size: 0.95em;
-    line-height: 1;
-}
-
 .part-cards {
     display: flex !important;
     justify-content: space-around !important;

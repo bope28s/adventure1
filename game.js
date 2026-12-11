@@ -58,59 +58,6 @@ function clearGameState() {
     }
 }
 
-// 게임 링크 복사 (외부 라이브러리 없이 브라우저 기본 클립보드 + 구형 웹뷰 폴백)
-function gameShareUrl() {
-    try {
-        const u = new URL(window.location.href);
-        return u.origin + u.pathname; // 해시·임시 파라미터를 뺀 깔끔한 주소
-    } catch (e) {
-        return String(window.location.href).split('#')[0].split('?')[0];
-    }
-}
-
-function copyGameLink(btn) {
-    const label = btn ? btn.querySelector('.cl-text') : null;
-    const text = gameShareUrl();
-    let timer = null;
-
-    function done() {
-        if (!btn || !label) return;
-        btn.classList.add('done');
-        label.textContent = '✓ 복사됨';
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-            btn.classList.remove('done');
-            label.textContent = '링크 복사';
-        }, 1600);
-    }
-
-    function fallback() {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { ta.setSelectionRange(0, text.length); } catch (e) { /* ignore */ }
-        let ok = false;
-        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-        document.body.removeChild(ta);
-        if (ok) {
-            done();
-        } else if (label) {
-            label.textContent = text; // 클립보드가 막히면 주소를 보여 준다
-        }
-    }
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, fallback);
-    } else {
-        fallback();
-    }
-}
-
 // 캐릭터 이름 매핑
 const characterNames = {
     harry: '해리 포터',
